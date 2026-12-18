@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SREENANDH K | Unity Game Developer (2D &amp; 3D)</title>
+
+    <!-- Google Fonts: Space Grotesk, Inter, and JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=P9VqRuLGAF16yEC3xVr7XUA5iC2aOEg-8ca1pZXfqrGEDuyKPTQ6R4H4XvL1K2wOD0a6VE1HwebJ25rNjqgiJaxaQf3VAGvSDiT3kwq4LDS_Z84dMmQNDLjcOn7pcAe79klnxPqxLH03BUo2nytu7f4eY5vd4SrqgheSrd5Tsxie4cEb5XnYqP7p0cVIAZh2kDTeADUeH7xGU2GRDdLEdOQR8CtuGQ5KUB_n728bc7wtaICAxDzS47gNVzmiJ6UIm5BLMPrpiCapTjw17qOibY1gwDNTR0G__YoS2Xlyz_PkLexh0q8llBwu1JYBM-yu3E97raOIQf0KkTHZi80IMLOhH-JGUEqfQUzRX8QxtZo" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js CDN for Interactive 3D Spatial Hero Stage -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#050811',
+                            900: '#090e1c',
+                            850: '#0f1629',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* ===================================================================
+           BASE STUDIO THEME & SCROLLBAR
+           =================================================================== */
+        body {
+            background-color: #050811;
+            color: #e2e8f0;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050811; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #22d3ee; }
+
+        .bg-studio-grid {
+            background-image:
+                linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .glass-panel {
+            background: linear-gradient(160deg, rgba(15, 22, 41, 0.86) 0%, rgba(9, 14, 28, 0.94) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+        }
+
+        /* ===================================================================
+           SKILL & JAM CARDS WITH CURSOR-TRACKING LUMINOUS GLOW
+           =================================================================== */
+        .skill-glow-card, .jam-glow-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-glow-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.18), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .skill-glow-card:hover::before { opacity: 1; }
+        .skill-glow-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(34, 211, 238, 0.6);
+            box-shadow: 0 20px 44px -12px rgba(34, 211, 238, 0.22), 0 0 20px rgba(34, 211, 238, 0.14), inset 0 1px 0 0 rgba(34, 211, 238, 0.25);
+        }
+
+        .jam-glow-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(129, 140, 248, 0.2), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .jam-glow-card:hover::before { opacity: 1; }
+        .jam-glow-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(129, 140, 248, 0.65);
+            box-shadow: 0 22px 48px -12px rgba(129, 140, 248, 0.24), 0 0 22px rgba(129, 140, 248, 0.14), inset 0 1px 0 0 rgba(129, 140, 248, 0.28);
+        }
+
+        /* ===================================================================
+           UNIVERSAL INTERACTIVE TAB & BUTTON LUMINOUS GLOW
+           =================================================================== */
+        .tab-glow {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .tab-glow::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(120px circle at var(--tx, 50%) var(--ty, 50%), rgba(34, 211, 238, 0.32), transparent 72%);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .tab-glow:hover::before { opacity: 1; }
+        .tab-glow:hover {
+            transform: translateY(-1.5px);
+            border-color: rgba(34, 211, 238, 0.65);
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.35), inset 0 0 10px rgba(34, 211, 238, 0.16);
+        }
+
+        /* ===================================================================
+           ARCADE GAME HOVER JUICE & SCANLINES
+           =================================================================== */
+        .game-juice-card {
+            position: relative;
+            transition: transform 0.26s cubic-bezier(0.22, 1.55, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .game-juice-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem;
+            background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.08) 45%, transparent 72%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .game-juice-card:hover::after {
+            opacity: 1;
+        }
+
+        .game-juice-card:hover {
+            border-color: rgba(34, 211, 238, 0.85);
+            box-shadow:
+                0 28px 60px -12px rgba(6, 182, 212, 0.38),
+                0 0 32px rgba(34, 211, 238, 0.24),
+                inset 0 0 18px rgba(34, 211, 238, 0.14);
+        }
+
+        /* Arcade Lock-on Corner Brackets */
+        .arcade-bracket {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: #22d3ee;
+            opacity: 0;
+            transition: all 0.25s cubic-bezier(0.22, 1.5, 0.36, 1);
+            pointer-events: none;
+            z-index: 25;
+        }
+        .bracket-tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; transform: translate(-6px, -6px); }
+        .bracket-tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; transform: translate(6px, -6px); }
+        .bracket-bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; transform: translate(-6px, 6px); }
+        .bracket-br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; transform: translate(6px, 6px); }
+
+        .game-juice-card:hover .arcade-bracket {
+            opacity: 1;
+            transform: translate(0, 0);
+            filter: drop-shadow(0 0 6px #22d3ee);
+        }
+
+        .scanline-overlay {
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 3px,
+                rgba(34, 211, 238, 0.08) 4px
+            );
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .game-juice-card:hover .scanline-overlay {
+            opacity: 1;
+        }
+
+        @keyframes holoSweep {
+            0% { transform: translateX(-130%) skewX(-22deg); }
+            100% { transform: translateX(260%) skewX(-22deg); }
+        }
+
+        .holo-sweep-beam {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), rgba(34, 211, 238, 0.24), transparent);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .game-juice-card:hover .holo-sweep-beam {
+            opacity: 1;
+            animation: holoSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Entry Spark Particle Burst */
+        @keyframes sparkFly {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+        }
+        .hover-spark {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 30;
+            animation: sparkFly 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Game-specific SVG hover keyframes */
+        @keyframes spinSaw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes impHop {
+            0%, 100% { transform: translate(216px, 126px) scale(1, 1); }
+            15% { transform: translate(216px, 130px) scale(1.16, 0.84); }
+            50% { transform: translate(234px, 86px) scale(0.92, 1.12); }
+            85% { transform: translate(216px, 130px) scale(1.14, 0.86); }
+        }
+        @keyframes spikePop { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+        @keyframes pieceDrop { 0% { transform: translateY(-22px); } 60% { transform: translateY(38px); } 75% { transform: translateY(35px); } 100% { transform: translateY(-22px); } }
+        @keyframes lineClearFlash { 0%, 55%, 100% { opacity: 0; } 65%, 85% { opacity: 0.95; } }
+        @keyframes fruitBounce { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(28px) scale(1.12, 0.88); } }
+        @keyframes mergeRing { 0%, 40% { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.45); } 100% { opacity: 0; transform: scale(1.9); } }
+        @keyframes laserShoot { 0% { transform: translateX(0px); opacity: 1; } 100% { transform: translateX(210px); opacity: 0.1; } }
+        @keyframes shipBank { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-14px); } }
+        @keyframes dinoHop { 0%, 100% { transform: translateY(0px) scale(1, 1); } 45% { transform: translateY(-38px) scale(0.94, 1.08); } }
+        @keyframes cactusScroll { 0% { transform: translateX(120px); } 100% { transform: translateX(-290px); } }
+        @keyframes roverBounce { 0%, 100% { transform: translate(235px, 125px) rotate(-12deg); } 50% { transform: translate(244px, 114px) rotate(-18deg); } }
+        @keyframes slashPulse { 0%, 100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.06); } }
+        @keyframes fruitSplitTop { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-8px, -10px) rotate(-14deg); } }
+        @keyframes fruitSplitBot { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(8px, 10px) rotate(14deg); } }
+        @keyframes reticleLock { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.14) rotate(45deg); } }
+
+        .game-juice-card:hover .anim-saw { transform-box: fill-box; transform-origin: center; animation: spinSaw 0.85s linear infinite; }
+        .game-juice-card:hover .anim-imp { animation: impHop 0.72s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+        .game-juice-card:hover .anim-spike { animation: spikePop 0.6s ease-in-out infinite; }
+        .game-juice-card:hover .anim-tetrix { animation: pieceDrop 1.25s ease-in-out infinite; }
+        .game-juice-card:hover .anim-lineclear { animation: lineClearFlash 1.25s ease-in-out infinite; }
+        .game-juice-card:hover .anim-fruit { transform-box: fill-box; transform-origin: center; animation: fruitBounce 0.82s ease-in-out infinite; }
+        .game-juice-card:hover .anim-mergereing { transform-box: fill-box; transform-origin: center; animation: mergeRing 0.82s ease-out infinite; }
+        .game-juice-card:hover .anim-laser { animation: laserShoot 0.52s linear infinite; }
+        .game-juice-card:hover .anim-ship { animation: shipBank 0.9s ease-in-out infinite; }
+        .game-juice-card:hover .anim-dino { animation: dinoHop 0.7s ease-in-out infinite; }
+        .game-juice-card:hover .anim-cactus { animation: cactusScroll 1.2s linear infinite; }
+        .game-juice-card:hover .anim-rover { animation: roverBounce 0.65s ease-in-out infinite; }
+        .game-juice-card:hover .anim-slash { transform-box: fill-box; transform-origin: center; animation: slashPulse 0.55s ease-in-out infinite; }
+        .game-juice-card:hover .anim-split-top { transform-box: fill-box; transform-origin: center; animation: fruitSplitTop 0.75s ease-in-out infinite; }
+        .game-juice-card:hover .anim-split-bot { transform-box: fill-box; transform-origin: center; animation: fruitSplitBot 0.75s ease-in-out infinite; }
+        .game-juice-card:hover .anim-reticle { transform-box: fill-box; transform-origin: center; animation: reticleLock 0.85s ease-in-out infinite; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #cvModal, #cvModal * { visibility: visible; }
+            #cvModal { position: absolute; inset: 0; background: #fff !important; }
+        }
+    </style>
+</head>
+<body class="bg-studio-grid antialiased selection:bg-cyan-400 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- Magnetic Spatial Cursor Aura -->
+    <div id="cursorAura" class="hidden md:block fixed w-72 h-72 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none z-0 opacity-30 blur-3xl bg-gradient-to-tr from-cyan-500/40 via-indigo-500/30 to-transparent transition-transform duration-75"></div>
+
+    <!-- =====================================================================
+         STICKY STUDIO NAVIGATION BAR
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#050811]/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <a href="#hero" class="tab-glow px-2.5 py-1.5 rounded-xl flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center font-display font-bold text-slate-950 text-sm shadow-lg shadow-cyan-500/25">
+                    SK
+                </div>
+                <div class="leading-tight">
+                    <div class="font-display font-bold text-white text-sm tracking-wide">SREENANDH K</div>
+                    <div class="font-mono text-[10px] text-cyan-400">UNITY 2D &amp; 3D DEV</div>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-1.5 text-xs font-mono text-slate-300">
+                <a href="#hero" class="tab-glow px-3 py-1.5 rounded-xl border border-transparent hover:text-cyan-300">Overview</a>
+                <a href="#about" class="tab-glow px-3 py-1.5 rounded-xl border border-transparent hover:text-cyan-300">Profile</a>
+                <a href="#skills" class="tab-glow px-3 py-1.5 rounded-xl border border-transparent hover:text-cyan-300">Skills</a>
+                <a href="#inspector-lab" class="tab-glow px-3 py-1.5 rounded-xl border border-transparent hover:text-cyan-300">Physics Lab</a>
+                <a href="#projects" class="tab-glow px-3 py-1.5 rounded-xl border border-transparent hover:text-cyan-300">Games (9)</a>
+                <a href="#contact" class="tab-glow px-3 py-1.5 rounded-xl border border-transparent hover:text-cyan-300">Contact</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="audioToggleBtn" onclick="toggleStudioAudio()" class="tab-glow px-3 py-1.5 rounded-xl glass-panel text-xs font-mono text-cyan-300 flex items-center gap-1.5">
+                    <span id="audioIcon">🔊</span>
+                    <span id="audioLabel" class="hidden sm:inline">SFX ON</span>
+                </button>
+                <button type="button" onclick="openCvModal()" class="tab-glow px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold shadow-lg shadow-cyan-500/20">
+                    View CV
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         1. INTERACTIVE 3D SPATIAL HERO STAGE
+         ===================================================================== -->
+    <section id="hero" class="relative min-h-[88vh] flex items-center overflow-hidden border-b border-slate-800/80">
+        <!-- Three.js Interactive Canvas Backdrop -->
+        <div id="heroThreeContainer" class="absolute inset-0 z-0 cursor-grab active:cursor-grabbing"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#050811] via-[#050811]/85 to-transparent pointer-events-none z-10"></div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full pointer-events-none">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Editorial Identity -->
+                <div class="lg:col-span-7 pointer-events-auto">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-cyan-400/40 text-xs font-mono text-cyan-300">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span>OPEN FOR UNITY DEV ROLES</span>
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-amber-400/40 text-xs font-mono text-amber-300">
+                            <span>🏆 Crayon x EXR Game Jam — 2nd Place</span>
+                        </span>
+                    </div>
+
+                    <div class="font-mono text-xs uppercase tracking-[0.26em] text-cyan-400 mb-3">
+                        Unity 2D &amp; 3D Game Developer • C# Gameplay Programmer
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent leading-[1.05]">
+                        SREENANDH K
+                    </h1>
+
+                    <div class="mt-4 w-64 sm:w-80 h-1.5 rounded-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400 shadow-lg shadow-cyan-400/40"></div>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mt-6 mb-6">
+                        Shipping production-ready 2D &amp; 3D games in <span class="text-cyan-300 font-semibold">Unity &amp; C#</span>—combining deterministic Rigidbody physics, clean event-driven architecture, 60 FPS WebGL optimization, and high-retention game feel.
+                    </p>
+
+                    <!-- CEO / Studio Hiring Telemetry Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl mb-7">
+                        <div class="px-3.5 py-2.5 rounded-2xl glass-panel border-cyan-400/30">
+                            <div class="font-display font-bold text-lg text-white">9 / 9</div>
+                            <div class="font-mono text-[10px] text-cyan-300 uppercase">Shipped Builds</div>
+                        </div>
+                        <div class="px-3.5 py-2.5 rounded-2xl glass-panel border-indigo-400/30">
+                            <div class="font-display font-bold text-lg text-white">60 FPS</div>
+                            <div class="font-mono text-[10px] text-indigo-300 uppercase">WebGL &amp; PC Tuned</div>
+                        </div>
+                        <div class="px-3.5 py-2.5 rounded-2xl glass-panel border-amber-400/30">
+                            <div class="font-display font-bold text-lg text-amber-300">#2 Place</div>
+                            <div class="font-mono text-[10px] text-amber-200 uppercase">Game Jam Velocity</div>
+                        </div>
+                        <div class="px-3.5 py-2.5 rounded-2xl glass-panel border-emerald-400/30">
+                            <div class="font-display font-bold text-lg text-emerald-300">Clean C#</div>
+                            <div class="font-mono text-[10px] text-emerald-200 uppercase">Modular Systems</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4 mb-8">
+                        <a href="#projects" class="tab-glow inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-indigo-500 hover:from-cyan-300 hover:to-indigo-400 text-slate-950 font-display font-bold text-sm sm:text-base shadow-xl shadow-cyan-500/25">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                            <span>Explore 9 Playable Games</span>
+                        </a>
+                        <button type="button" onclick="openCvModal()" class="tab-glow inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl glass-panel text-cyan-200 hover:text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
+                            <span>📄 Curriculum Vitae</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Contact Strip -->
+                    <div class="inline-flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 rounded-2xl glass-panel text-xs font-mono text-slate-300">
+                        <span>📍 Kannur, Kerala</span>
+                        <span class="text-slate-700">•</span>
+                        <a href="tel:+919656258156" class="hover:text-cyan-300 transition">+91 9656258156</a>
+                        <span class="text-slate-700">•</span>
+                        <a href="mailto:nadhu3366@gmail.com" class="hover:text-cyan-300 transition">nadhu3366@gmail.com</a>
+                        <span class="text-slate-700">•</span>
+                        <a href="https://www.linkedin.com/in/sreenandh-k-3b0ab0423" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:text-cyan-300 transition">LinkedIn ↗</a>
+                    </div>
+                </div>
+
+                <!-- Right Spatial Viewport Controls Card -->
+                <div class="lg:col-span-5 pointer-events-auto">
+                    <div class="glass-panel rounded-3xl p-6 border-slate-700/80 shadow-2xl">
+                        <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                <span class="ml-1.5 font-mono text-[11px] text-slate-400">3D_VIEWPORT // INTERACTIVE</span>
+                            </div>
+                            <span class="font-mono text-[10px] text-cyan-400">DRAG BG TO ORBIT</span>
+                        </div>
+
+                        <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+                            Interact directly with the real-time Three.js spatial core behind the viewport or trigger studio geometry states below:
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-2.5 mb-5">
+                            <button type="button" onclick="morphHeroMesh()" class="tab-glow px-3.5 py-2.5 rounded-xl bg-[#070b17] hover:bg-cyan-500/15 border border-slate-800 font-mono text-xs text-cyan-300">
+                                ◆ Morph Geometry
+                            </button>
+                            <button type="button" onclick="toggleHeroWireframe()" class="tab-glow px-3.5 py-2.5 rounded-xl bg-[#070b17] hover:bg-indigo-500/15 border border-slate-800 font-mono text-xs text-indigo-300">
+                                ⬡ Wire / Shaded
+                            </button>
+                            <button type="button" onclick="pulseHeroCore()" class="tab-glow col-span-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 hover:from-cyan-500/30 hover:to-indigo-500/30 border border-cyan-400/40 font-mono text-xs font-semibold text-white">
+                                ⚡ Trigger Impulse Shockwave
+                            </button>
+                        </div>
+
+                        <!-- Highlighted Jam Winner Quick Card -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-indigo-500/10 to-transparent border border-amber-400/40 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-mono text-[10px] text-amber-300 uppercase">🏆 Crayon x EXR 2nd Place</div>
+                                <div class="font-display font-bold text-white text-sm mt-0.5">Trap Devil (3D • 20 Chambers)</div>
+                            </div>
+                            <a href="https://app.usecrayon.ai/play/df6f1beb-65d8-4830-9350-4417a940655f?utm_source=share&utm_surface=gallery_card" target="_blank" rel="noopener noreferrer" class="tab-glow shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-mono text-xs font-bold">
+                                Play ▶
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2. DEVELOPER PROFILE & ACHIEVEMENTS
+         ===================================================================== -->
+    <section id="about" class="py-20 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <div class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400 mb-2">Developer Profile</div>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Unity Gameplay &amp; Systems Architecture</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 glass-panel skill-glow-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+                    <div class="relative z-10 space-y-4 text-slate-300 text-base leading-relaxed">
+                        <p>
+                            I’m <span class="text-white font-semibold">Sreenandh K</span>, a Unity Game Developer based in <span class="text-cyan-300">Kannur, Kerala</span>, focused on 2D and 3D gameplay mechanics, C# scripting, Rigidbody physics, Animator state machines, and complete scene &amp; UI workflows.
+                        </p>
+                        <p>
+                            Whether building physics-driven fruit-merging loops, deceptive 20-chamber trap platformers, or fast-paced arcade shooters, I prioritize tactile game feel, clean modular C# code, and intuitive player feedback.
+                        </p>
+                    </div>
+                    <div class="relative z-10 grid grid-cols-3 gap-3 mt-7 pt-6 border-t border-slate-800">
+                        <div class="p-3.5 rounded-2xl bg-[#070b17] border border-slate-800">
+                            <div class="font-display font-bold text-xl text-cyan-300">9</div>
+                            <div class="font-mono text-[11px] text-slate-400">Published Games</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#070b17] border border-slate-800">
+                            <div class="font-display font-bold text-xl text-indigo-300">2D &amp; 3D</div>
+                            <div class="font-mono text-[11px] text-slate-400">Unity &amp; C#</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#070b17] border border-slate-800">
+                            <div class="font-display font-bold text-xl text-amber-300">#2</div>
+                            <div class="font-mono text-[11px] text-slate-400">Game Jam Award</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="glass-panel jam-glow-card rounded-3xl p-6 border-amber-400/35">
+                        <div class="relative z-10">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-400/20 text-amber-300 font-mono text-[11px] font-bold">🏆 CRAYON X EXR GAME JAM — 2ND PLACE</span>
+                            <h3 class="font-display font-bold text-white text-lg mt-2.5">Trap Devil (3D Trap-Platformer)</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                Awarded 2nd place for designing and scripting a 20-chamber 3D dungeon trap platformer using AI prompting workflows under strict jam deadlines.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel skill-glow-card rounded-3xl p-6">
+                        <div class="relative z-10 flex items-center justify-between flex-wrap gap-3">
+                            <div>
+                                <div class="font-mono text-xs text-slate-400 uppercase">Languages &amp; Location</div>
+                                <div class="font-display font-bold text-white text-base mt-1">Kannur, Kerala, India</div>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 font-mono text-xs text-cyan-300">Malayalam</span>
+                                <span class="px-3 py-1 rounded-lg bg-indigo-500/15 border border-indigo-400/30 font-mono text-xs text-indigo-300">English</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CEO Engineering Standards Bar (What Studios Look For) -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-panel skill-glow-card rounded-2xl p-5">
+                    <div class="relative z-10">
+                        <div class="font-mono text-[11px] text-cyan-400 uppercase mb-1">01 // Architecture</div>
+                        <div class="font-display font-bold text-white text-base">Decoupled C# Systems</div>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Event-driven UI, state machines, and modular managers so designers can tweak values without breaking core gameplay loops.</p>
+                    </div>
+                </div>
+                <div class="glass-panel skill-glow-card rounded-2xl p-5">
+                    <div class="relative z-10">
+                        <div class="font-mono text-[11px] text-indigo-400 uppercase mb-1">02 // Performance</div>
+                        <div class="font-display font-bold text-white text-base">GC-Aware &amp; WebGL Ready</div>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Object pooling for projectiles/obstacles, cached component references, and lean collider setups for smooth browser &amp; mobile play.</p>
+                    </div>
+                </div>
+                <div class="glass-panel skill-glow-card rounded-2xl p-5">
+                    <div class="relative z-10">
+                        <div class="font-mono text-[11px] text-amber-400 uppercase mb-1">03 // Player Retention</div>
+                        <div class="font-display font-bold text-white text-base">Tactile Game Feel &amp; Juice</div>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Coyote-time jumps, hit-stop feedback, squash-and-stretch animations, and crisp audio-visual cues that hook players in 5 seconds.</p>
+                    </div>
+                </div>
+                <div class="glass-panel skill-glow-card rounded-2xl p-5">
+                    <div class="relative z-10">
+                        <div class="font-mono text-[11px] text-emerald-400 uppercase mb-1">04 // Execution</div>
+                        <div class="font-display font-bold text-white text-base">Zero-to-Shipped Discipline</div>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Proven ability to take concepts from greybox prototype to polished menu, audio, and live hosted build under tight jam deadlines.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. TECHNICAL & SOFT SKILLS (Interactive Glow + Cross-Filter)
+         ===================================================================== -->
+    <section id="skills" class="py-20 sm:py-24 bg-[#080d1a] border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div>
+                    <div class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400 mb-2">Engine &amp; Studio Competencies</div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Skills &amp; Expertise</h2>
+                </div>
+                <p class="font-mono text-xs text-slate-400">
+                    Click any <span class="text-cyan-300">Technical Skill</span> to filter matching Unity games below.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Technical Skills (10) -->
+                <div class="lg:col-span-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display text-xl font-bold text-white">Technical Skills</h3>
+                        <span class="font-mono text-xs text-cyan-400">10 CORE COMPETENCIES</span>
+                    </div>
+                    <div id="techSkillsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                </div>
+
+                <!-- Soft Skills (6) -->
+                <div class="lg:col-span-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display text-xl font-bold text-white">Soft Skills</h3>
+                        <span class="font-mono text-xs text-indigo-400">06 STRENGTHS</span>
+                    </div>
+                    <div id="softSkillsGrid" class="space-y-3.5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE UNITY PHYSICS & C# INSPECTOR LAB
+         ===================================================================== -->
+    <section id="inspector-lab" class="py-20 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400 mb-2">Serialized Fields &amp; Kinematics</div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Unity Physics &amp; C# Inspector Lab</h2>
+                </div>
+
+                <!-- Mode Switcher: Live Arena vs C# Script -->
+                <div class="inline-flex p-1 rounded-2xl glass-panel border-slate-700/80 self-start gap-1">
+                    <button type="button" id="labTabArena" onclick="switchLabTab('arena')" class="tab-glow px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold">
+                        ▶ Live Test Arena
+                    </button>
+                    <button type="button" id="labTabCode" onclick="switchLabTab('code')" class="tab-glow px-4 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white font-mono text-xs font-semibold">
+                        { } PlayerController.cs
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Inspector Sliders -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-5">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                        <span class="font-mono text-xs font-bold text-cyan-300">Rigidbody2D // Inspector</span>
+                        <span class="font-mono text-[11px] text-emerald-400">● LIVE SYNC</span>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between font-mono text-xs mb-1.5">
+                            <span class="text-slate-300">moveSpeed</span>
+                            <span id="valSpeed" class="text-cyan-300 font-bold">7.5</span>
+                        </div>
+                        <input type="range" id="sliderSpeed" min="3" max="14" step="0.5" value="7.5" oninput="updateLabParams()" class="w-full accent-cyan-400 cursor-pointer">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between font-mono text-xs mb-1.5">
+                            <span class="text-slate-300">jumpForce</span>
+                            <span id="valJump" class="text-indigo-300 font-bold">14.0</span>
+                        </div>
+                        <input type="range" id="sliderJump" min="8" max="20" step="0.5" value="14.0" oninput="updateLabParams()" class="w-full accent-indigo-400 cursor-pointer">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between font-mono text-xs mb-1.5">
+                            <span class="text-slate-300">gravityScale</span>
+                            <span id="valGravity" class="text-amber-300 font-bold">2.8</span>
+                        </div>
+                        <input type="range" id="sliderGravity" min="1.0" max="5.0" step="0.2" value="2.8" oninput="updateLabParams()" class="w-full accent-amber-400 cursor-pointer">
+                    </div>
+
+                    <!-- Preset Profiles -->
+                    <div class="pt-2">
+                        <div class="font-mono text-[11px] text-slate-400 uppercase mb-2.5">Quick Game Feel Presets</div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="applyLabPreset(7.5, 14.0, 2.8)" class="tab-glow px-2.5 py-2 rounded-xl bg-[#070b17] border border-slate-800 font-mono text-[11px] text-cyan-300">
+                                Snappy Arcade
+                            </button>
+                            <button type="button" onclick="applyLabPreset(5.5, 16.5, 1.6)" class="tab-glow px-2.5 py-2 rounded-xl bg-[#070b17] border border-slate-800 font-mono text-[11px] text-indigo-300">
+                                Low-G Moon
+                            </button>
+                            <button type="button" onclick="applyLabPreset(11.0, 13.0, 4.2)" class="tab-glow px-2.5 py-2 rounded-xl bg-[#070b17] border border-slate-800 font-mono text-[11px] text-amber-300">
+                                Turbo Runner
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Viewport: Live Trajectory Canvas OR C# Code View -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl overflow-hidden border-slate-700/80">
+                    <div id="labArenaView" class="relative h-80 sm:h-full min-h-[320px] bg-[#060a14] select-none">
+                        <canvas id="physicsLabCanvas" class="w-full h-full block cursor-pointer"></canvas>
+
+                        <!-- Top HUD: Score, Diamonds & Controls Hint -->
+                        <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between pointer-events-none">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-3 py-1 rounded-lg bg-[#050811]/85 border border-cyan-400/40 font-mono text-xs text-cyan-300">
+                                    💎 <strong id="runnerDiamonds" class="text-white">0</strong>
+                                </span>
+                                <span class="px-3 py-1 rounded-lg bg-[#050811]/85 border border-indigo-400/40 font-mono text-xs text-indigo-300">
+                                    DIST <strong id="runnerScore" class="text-white">0m</strong>
+                                </span>
+                                <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-[#050811]/75 border border-slate-800 font-mono text-[10px] text-slate-400">
+                                    HI: <strong id="runnerBest" class="text-amber-300">0m</strong>
+                                </span>
+                            </div>
+                            <span class="font-mono text-[10px] text-slate-400 bg-[#050811]/80 px-2.5 py-1 rounded-lg border border-slate-800">
+                                CLICK / SPACE TO JUMP (2X)
+                            </span>
+                        </div>
+
+                        <!-- Game Over / Restart Overlay -->
+                        <div id="runnerGameOverOverlay" class="hidden absolute inset-0 bg-[#050811]/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center z-10">
+                            <div class="font-mono text-xs text-rose-400 uppercase tracking-widest mb-1">OnTriggerEnter2D // Hazard Hit</div>
+                            <div class="font-display text-2xl font-bold text-white mb-2">Run Crashed!</div>
+                            <div class="font-mono text-xs text-slate-300 mb-4">
+                                Distance: <span id="finalRunnerDist" class="text-cyan-300 font-bold">0m</span> • Diamonds: <span id="finalRunnerGems" class="text-amber-300 font-bold">0</span>
+                            </div>
+                            <button type="button" onclick="restartRunnerGame()" class="tab-glow px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold shadow-lg">
+                                ↻ Restart Endless Run
+                            </button>
+                        </div>
+
+                        <button type="button" onclick="triggerLabJump()" class="tab-glow absolute bottom-3.5 right-4 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold shadow-lg">
+                            Jump Impulse ▲
+                        </button>
+                    </div>
+
+                    <div id="labCodeView" class="hidden p-6 bg-[#060a14] font-mono text-xs sm:text-sm text-slate-300 overflow-x-auto leading-relaxed">
+<pre id="csharpLiveSnippet" class="text-cyan-200"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         4.5 INTERACTIVE MINI-GAME: 8x8 CYBER BLOCK PUZZLE
+         ===================================================================== -->
+    <section id="block-puzzle" class="py-16 sm:py-20 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400 mb-2">2D Grid Matrix &amp; Line-Clear Logic</div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Cyber Block 8×8 Puzzle</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-slate-400">Drag shapes onto the 8×8 matrix to clear rows &amp; columns</span>
+                    <button type="button" onclick="resetBlockPuzzle()" class="tab-glow px-4 py-2 rounded-xl glass-panel border-cyan-400/40 text-cyan-300 font-mono text-xs font-bold">
+                        ↻ Reset Grid
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Left Telemetry & Unity C# Matrix Breakdown -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-5">
+                            <span class="font-mono text-xs font-bold text-cyan-300">GridManager2D // Telemetry</span>
+                            <span class="font-mono text-[11px] text-emerald-400">● PLAYABLE</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 mb-6">
+                            <div class="p-4 rounded-2xl bg-[#070b17] border border-slate-800">
+                                <div class="font-mono text-[10px] text-slate-400 uppercase mb-1">Current Score</div>
+                                <div id="bpScore" class="font-display font-bold text-2xl sm:text-3xl text-cyan-300">0</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#070b17] border border-slate-800">
+                                <div class="font-mono text-[10px] text-slate-400 uppercase mb-1">Best Record</div>
+                                <div id="bpBest" class="font-display font-bold text-2xl sm:text-3xl text-amber-300">0</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Built to mirror my Unity 2D puzzle architecture (like <span class="text-cyan-300 font-semibold">Tetrix</span>): a two-dimensional boolean occupancy matrix validates piece placement bounds in <span class="font-mono text-cyan-200">O(1)</span> per cell.
+                            </p>
+                            <ul class="space-y-2 font-mono text-xs text-slate-400 pt-1">
+                                <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> Snap-to-grid ghost preview on valid coordinates</li>
+                                <li class="flex items-center gap-2"><span class="text-indigo-400">▹</span> Simultaneous row + column clear combo multiplier</li>
+                                <li class="flex items-center gap-2"><span class="text-amber-400">▹</span> Deadlock detection across all 3 tray pieces</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between font-mono text-[11px] text-slate-400">
+                        <span>MOUSE / TOUCH DRAG</span>
+                        <span class="text-cyan-400">8×8 MATRIX ENGINE</span>
+                    </div>
+                </div>
+
+                <!-- Right Interactive 8x8 Canvas Stage -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 border-slate-700/80 flex items-center justify-center relative select-none bg-[#060a14]">
+                    <canvas id="blockPuzzleCanvas" class="w-full max-w-[360px] aspect-[3/4] rounded-2xl bg-[#050811] border border-slate-800/90 touch-none cursor-grab active:cursor-grabbing shadow-2xl"></canvas>
+
+                    <!-- Game Over Overlay -->
+                    <div id="bpGameOver" class="hidden absolute inset-0 rounded-3xl bg-[#050811]/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-10">
+                        <div class="font-mono text-xs text-rose-400 uppercase tracking-widest mb-1">No Valid Grid Moves Remaining</div>
+                        <div class="font-display text-3xl font-bold text-white mb-2">Grid Locked!</div>
+                        <div class="font-mono text-sm text-slate-300 mb-5">Final Score: <span id="bpFinalScore" class="text-cyan-300 font-bold">0</span></div>
+                        <button type="button" onclick="resetBlockPuzzle()" class="tab-glow px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold shadow-lg">
+                            ↻ Play New Grid
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PLAYABLE UNITY GAMES SHOWCASE (9 GAMES WITH HOVER GAME FEEL)
+         ===================================================================== -->
+    <section id="projects" class="py-20 sm:py-24 bg-[#080d1a] border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400 mb-2">Interactive Arcade &amp; 3D Builds</div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">My Unity Games (9)</h2>
+                    <p class="font-mono text-xs text-slate-400 mt-1.5">
+                        Hover any game card to preview live gameplay juice, or launch directly on <span class="text-cyan-300">itch.io</span> &amp; <span class="text-amber-300">Crayon</span>.
+                    </p>
+                </div>
+
+                <!-- Search + Filter Tabs -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <input type="text" id="projectSearchInput" oninput="handleProjectSearch(this.value)" placeholder="Search games or C# systems..." class="px-3.5 py-2 rounded-xl bg-[#050811] border border-slate-700/80 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                    <button type="button" data-filter="all" onclick="filterProjects('all', this)" class="tab-glow proj-filter-btn px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold">
+                        All (9)
+                    </button>
+                    <button type="button" data-filter="gamejam" onclick="filterProjects('gamejam', this)" class="tab-glow proj-filter-btn px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white font-mono text-xs font-medium">
+                        🏆 Game Jam (1)
+                    </button>
+                    <button type="button" data-filter="2d" onclick="filterProjects('2d', this)" class="tab-glow proj-filter-btn px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white font-mono text-xs font-medium">
+                        2D (7)
+                    </button>
+                    <button type="button" data-filter="3d" onclick="filterProjects('3d', this)" class="tab-glow proj-filter-btn px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white font-mono text-xs font-medium">
+                        3D (2)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Skill Cross-Filter Banner -->
+            <div id="activeSkillBanner" class="hidden mb-6 px-4 py-3 rounded-2xl glass-panel border-cyan-400/40 flex items-center justify-between gap-3">
+                <div class="font-mono text-xs text-cyan-200">
+                    Showing games engineered with: <span id="activeSkillLabel" class="font-bold text-white"></span>
+                </div>
+                <button type="button" onclick="clearSkillCrossFilter()" class="tab-glow px-3 py-1 rounded-lg bg-slate-800 text-xs font-mono text-cyan-300">
+                    Clear Filter ✕
+                </button>
+            </div>
+
+            <!-- 9 Games Grid -->
+            <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CONTACT & COLLABORATION SECTION
+         ===================================================================== -->
+    <section id="contact" class="py-20 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <div class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400 mb-2">Start A Collaboration</div>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Contact SREENANDH K</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Direct Contact Cards -->
+                <div class="lg:col-span-5 space-y-3.5">
+                    <div class="glass-panel skill-glow-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div class="relative z-10">
+                            <div class="font-mono text-[11px] text-slate-400">PHONE</div>
+                            <div id="copyPhoneVal" class="font-semibold text-white text-sm">+91 9656258156</div>
+                        </div>
+                        <button type="button" onclick="copyText('copyPhoneVal', 'Phone')" class="tab-glow relative z-10 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 font-mono text-xs text-cyan-300">Copy</button>
+                    </div>
+
+                    <div class="glass-panel skill-glow-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div class="relative z-10">
+                            <div class="font-mono text-[11px] text-slate-400">EMAIL</div>
+                            <div id="copyEmailVal" class="font-semibold text-white text-sm">nadhu3366@gmail.com</div>
+                        </div>
+                        <button type="button" onclick="copyText('copyEmailVal', 'Email')" class="tab-glow relative z-10 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-500/20 font-mono text-xs text-indigo-300">Copy</button>
+                    </div>
+
+                    <div class="glass-panel skill-glow-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div class="relative z-10">
+                            <div class="font-mono text-[11px] text-slate-400">LINKEDIN &amp; LOCATION</div>
+                            <a href="https://www.linkedin.com/in/sreenandh-k-3b0ab0423" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-300 hover:text-cyan-300 text-sm block">linkedin.com/in/sreenandh-k-3b0ab0423 ↗</a>
+                            <div class="text-xs text-slate-400 mt-0.5">Kannur, Kerala, India</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Message Form -->
+                <div class="lg:col-span-7">
+                    <form id="contactForm" onsubmit="submitContactForm(event)" class="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-mono text-[11px] text-slate-400 uppercase mb-1.5">Your Name</label>
+                                <input type="text" id="contactName" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            </div>
+                            <div>
+                                <label class="block font-mono text-[11px] text-slate-400 uppercase mb-1.5">Email Address</label>
+                                <input type="email" id="contactEmail" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-mono text-[11px] text-slate-400 uppercase mb-1.5">Message</label>
+                            <textarea id="contactMsg" rows="4" required placeholder="Tell me about your Unity project or game dev role..." class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="tab-glow w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-display font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/20">
+                            Send Message via Email Client ↗
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="py-8 bg-[#04060d] border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+            <div>© 2026 SREENANDH K • Unity Game Developer (2D &amp; 3D)</div>
+            <a href="#hero" class="tab-glow px-3.5 py-1.5 rounded-xl glass-panel text-cyan-300">Back to Top ↑</a>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL 1: GAME TECH DETAILS & UNITY HIERARCHY INSPECTOR
+         ===================================================================== -->
+    <div id="gameModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050811]/85 backdrop-blur-md">
+        <div class="relative w-full max-w-2xl glass-panel border-slate-700 rounded-3xl shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#080d1a]">
+                <div>
+                    <div id="mCategory" class="font-mono text-xs text-cyan-400">CATEGORY</div>
+                    <h3 id="mTitle" class="font-display text-xl sm:text-2xl font-bold text-white">Game Title</h3>
+                </div>
+                <button type="button" onclick="closeGameModal()" class="tab-glow p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">✕</button>
+            </div>
+            <div class="p-6 space-y-5 max-h-[72vh] overflow-y-auto">
+                <p id="mOverview" class="text-sm text-slate-300 leading-relaxed"></p>
+
+                <!-- Studio Engineering Case-Study Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-[#070b17] border border-slate-800">
+                        <div class="font-mono text-[10px] text-cyan-400 uppercase mb-1">Role &amp; Ownership</div>
+                        <div id="mRole" class="text-xs text-slate-200 font-medium"></div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-[#070b17] border border-slate-800">
+                        <div class="font-mono text-[10px] text-amber-400 uppercase mb-1">Engineering Problem Solved</div>
+                        <div id="mChallenge" class="text-xs text-slate-200 font-medium"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="font-mono text-xs text-cyan-400 uppercase mb-2.5">Mechanics &amp; Unity Implementation</div>
+                    <ul id="mMechanics" class="space-y-2 text-sm text-slate-300"></ul>
+                </div>
+                <div id="mTags" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="px-6 py-4 border-t border-slate-800 bg-[#080d1a] flex items-center justify-between gap-3">
+                <a id="mPlayLink" href="#" target="_blank" rel="noopener noreferrer" class="tab-glow px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-mono text-xs font-bold">
+                    ▶ Play Live Game
+                </a>
+                <button type="button" onclick="closeGameModal()" class="tab-glow px-5 py-2.5 rounded-xl bg-slate-800 text-white font-mono text-xs font-semibold">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: PRINTABLE CURRICULUM VITAE (CV)
+         ===================================================================== -->
+    <div id="cvModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050811]/90 backdrop-blur-md">
+        <div class="relative w-full max-w-4xl glass-panel border-cyan-400/40 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#080d1a]">
+                <span class="font-mono text-xs font-bold text-cyan-300 uppercase">Curriculum Vitae — SREENANDH K</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="window.print()" class="tab-glow px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold">
+                        Print / Save PDF
+                    </button>
+                    <button type="button" onclick="closeCvModal()" class="tab-glow p-2 rounded-xl bg-slate-800 text-slate-300">✕</button>
+                </div>
+            </div>
+            <div class="overflow-y-auto p-4 sm:p-8 bg-[#060a14]">
+                <div id="cvPrintableSheet" class="bg-white text-slate-900 rounded-2xl p-6 sm:p-9 max-w-3xl mx-auto space-y-6">
+                    <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-display text-3xl font-bold uppercase tracking-wide">SREENANDH K</h2>
+                            <p class="font-mono text-sm font-semibold text-cyan-700">Unity Game Developer (2D &amp; 3D) • C# Gameplay Programmer</p>
+                        </div>
+                        <div class="text-xs font-mono text-slate-700">
+                            <div>Kannur, Kerala, India</div>
+                            <div>+91 9656258156 • nadhu3366@gmail.com</div>
+                            <div>linkedin.com/in/sreenandh-k-3b0ab0423</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-sm font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Studio Profile</h3>
+                        <p class="text-sm leading-relaxed">Results-driven Unity 2D &amp; 3D Game Developer with 9 publicly shipped playable titles. Experienced in modular C# gameplay architecture, Rigidbody/WheelJoint physics, Animator state machines, WebGL optimization, and rapid game-jam prototyping.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-sm font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Achievements &amp; Recognition</h3>
+                        <p class="text-sm"><strong>🏆 Crayon x EXR Game Jam — 2nd Place Winner:</strong> Designed, scripted, and shipped 3D trap-platformer <em>Trap Devil</em> (20 deceptive chambers) under strict jam constraints.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-sm font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Technical Stack</h3>
+                        <p class="text-sm">Unity Engine (2D &amp; 3D), C#, Gameplay Programming, Physics / Rigidbody2D &amp; 3D, Collider &amp; Trigger Systems, Animator Controller &amp; State Machines, Canvas UI &amp; HUD Systems, Scene Management, WebGL Build Optimization.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-sm font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Shipped Portfolio Titles (9 Live Builds)</h3>
+                        <ul class="text-sm list-disc pl-5 space-y-1">
+                            <li><strong>Trap Devil (3D • Jam 2nd Place):</strong> 20-chamber 3D trap platformer with trigger hazards &amp; precision movement.</li>
+                            <li><strong>Fruit Drop (2D Physics) &amp; Hill Climb 2D:</strong> Rigidbody2D merge dynamics &amp; WheelJoint2D vehicle suspension.</li>
+                            <li><strong>Zombie Hunter 3D &amp; Space Shooter 2D:</strong> Wave combat, Animator blend states, raycast/projectile hit systems.</li>
+                            <li><strong>Tetrix, Fruit Slicer 2D, Dino Runner 2D &amp; Carton Devil:</strong> Grid algorithms, swipe physics, and state-driven arcade loops.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl glass-panel border-cyan-400/50 text-cyan-300 font-mono text-xs shadow-2xl"></div>
+
+    <!-- =====================================================================
+         JAVASCRIPT ENGINE & INTERACTIVITY
+         ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+           1. WEB AUDIO STUDIO MICRO-SFX SYNTHESIZER
+           ------------------------------------------------------------------- */
+        let audioEnabled = true;
+        let audioCtx = null;
+
+        function playTone(freq = 520, duration = 0.06, type = 'sine', gainVal = 0.025) {
+            if (!audioEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) audioCtx = new Ctx();
+                }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) { /* Ignore blocked autoplay audio */ }
+        }
+
+        function toggleStudioAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById('audioIcon').textContent = audioEnabled ? '🔊' : '🔇';
+            document.getElementById('audioLabel').textContent = audioEnabled ? 'SFX ON' : 'SFX OFF';
+            if (audioEnabled) playTone(660, 0.08, 'triangle', 0.04);
+        }
+
+        /* -------------------------------------------------------------------
+           2. MAGNETIC CURSOR AURA
+           ------------------------------------------------------------------- */
+        (function initMagneticCursor() {
+            const aura = document.getElementById('cursorAura');
+            if (!aura) return;
+            window.addEventListener('mousemove', e => {
+                aura.style.left = `${e.clientX}px`;
+                aura.style.top = `${e.clientY}px`;
+            });
+        })();
+
+        /* -------------------------------------------------------------------
+           3. TECHNICAL & SOFT SKILLS DATA + RENDERING WITH GLOW
+           ------------------------------------------------------------------- */
+        const techSkillsData = [
+            { num: '01', name: 'Unity', sub: '2D & 3D Game Engine', games: 9 },
+            { num: '02', name: 'C#', sub: 'Gameplay & Systems Scripting', games: 9 },
+            { num: '03', name: '2D Game Development', sub: 'Sprites, Tilemaps & Arcade', games: 7 },
+            { num: '04', name: '3D Game Development', sub: '3D Worlds, Cameras & Action', games: 2 },
+            { num: '05', name: 'Player Movement Systems', sub: 'Responsive Input & Jump Feel', games: 5 },
+            { num: '06', name: 'Animation & Animator Controller', sub: 'State Machines & Blend Trees', games: 3 },
+            { num: '07', name: 'Physics / Rigidbody', sub: 'Forces, Joints & Dynamics', games: 4 },
+            { num: '08', name: 'Collider & Trigger Systems', sub: 'Hitboxes, Traps & Events', games: 8 },
+            { num: '09', name: 'UI Development', sub: 'Canvas HUD, Menus & Feedback', games: 6 },
+            { num: '10', name: 'Scene Management', sub: 'Level Flow & State Transitions', games: 7 }
+        ];
+
+        const softSkillsData = [
+            { num: '01', name: 'Problem Solving', desc: 'Breaking down complex gameplay & logic bottlenecks' },
+            { num: '02', name: 'Creativity', desc: 'Inventing deceptive traps & memorable level pacing' },
+            { num: '03', name: 'Teamwork', desc: 'Collaborating seamlessly across game jam teams' },
+            { num: '04', name: 'Communication', desc: 'Clear technical updates in Malayalam & English' },
+            { num: '05', name: 'Debugging', desc: 'Isolating C# script, collider & animator edge cases' },
+            { num: '06', name: 'Quick Learning', desc: 'Rapidly adopting new Unity workflows & AI tools' }
+        ];
+
+        let activeSkillFilter = null;
+        let activeCategoryFilter = 'all';
+        let activeSearchQuery = '';
+
+        function renderSkills() {
+            const techGrid = document.getElementById('techSkillsGrid');
+            const softGrid = document.getElementById('softSkillsGrid');
+
+            techGrid.innerHTML = techSkillsData.map(s => `
+                <button type="button" onclick="selectSkillCrossFilter('${s.name}')" class="glass-panel skill-glow-card text-left rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 group">
+                    <div class="relative z-10">
+                        <div class="font-display font-bold text-white text-base group-hover:text-cyan-300 transition-colors">${s.name}</div>
+                        <div class="font-mono text-xs text-slate-400 mt-1">${s.sub}</div>
+                    </div>
+                    <div class="relative z-10 text-right shrink-0">
+                        <div class="font-mono text-xs font-bold text-cyan-400">${s.num}</div>
+                        <div class="font-mono text-[11px] text-slate-400 mt-1">${s.games} games ↗</div>
+                    </div>
+                </button>
+            `).join('');
+
+            softGrid.innerHTML = softSkillsData.map(s => `
+                <div class="glass-panel skill-glow-card rounded-2xl p-4 flex items-start justify-between gap-3 group">
+                    <div class="relative z-10">
+                        <div class="font-display font-bold text-white text-sm sm:text-base group-hover:text-cyan-300 transition-colors">${s.name}</div>
+                        <div class="text-xs text-slate-400 mt-1">${s.desc}</div>
+                    </div>
+                    <span class="relative z-10 font-mono text-xs font-bold text-indigo-400 shrink-0">${s.num}</span>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.skill-glow-card, .jam-glow-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                });
+                card.addEventListener('mouseenter', () => playTone(600, 0.04, 'sine', 0.015));
+            });
+        }
+
+        /* -------------------------------------------------------------------
+           4. ALL 9 UNITY GAMES DATA + BESPOKE HOVER GAME FEEL PREVIEWS
+           ------------------------------------------------------------------- */
+        const gamesCatalog = [
+            {
+                key: 'trapDevil',
+                title: 'Trap Devil',
+                categories: ['gamejam', '3d'],
+                badge: '🏆 GAME JAM • 2ND PLACE',
+                hudToast: '⚠️ CHAMBER TRAP SPRUNG!',
+                sfxFreq: 340,
+                playUrl: 'https://app.usecrayon.ai/play/df6f1beb-65d8-4830-9350-4417a940655f?utm_source=share&utm_surface=gallery_card',
+                role: 'Solo Gameplay Programmer & Level Designer (Game Jam)',
+                challenge: 'Balanced deceptive "troll" traps with fair visual tells and instant zero-latency respawn loops across 20 chambers.',
+                desc: 'A mischievous imp dashes through 20 booby-trapped chambers where the floor, walls and doors are all out to get him. Won 2nd Place at Crayon x EXR Game Jam.',
+                skills: ['Unity', 'C#', '3D Game Development', 'Player Movement Systems', 'Collider & Trigger Systems', 'Scene Management'],
+                mechanics: [
+                    '20 Deceptive Booby-Trapped Chambers with surprise floor spikes, crumbling ice tiles, and spinning saws.',
+                    'Responsive 3D Imp platforming controls tuned for split-second trap evasion.',
+                    'Trigger-based C# hazard scripting and rapid game jam iteration.'
+                ],
+                svg: `<svg class="w-full h-full" viewBox="0 0 600 260"><rect width="600" height="260" fill="#171126"/><path d="M 62 155 L 62 115 A 20 20 0 0 1 102 115 L 102 155 Z" fill="rgba(245,158,11,0.25)" stroke="#fbbf24" stroke-width="2.5"/><rect x="28" y="168" width="544" height="56" rx="10" fill="#ea580c"/><g class="anim-spike"><polygon points="56,168 68,136 80,168" fill="#ef4444"/><polygon points="78,168 90,134 102,168" fill="#dc2626"/></g><g class="anim-saw" transform="translate(345,128)"><circle cx="0" cy="0" r="26" fill="#cbd5e1" stroke="#f8fafc" stroke-width="2.5"/><circle cx="0" cy="0" r="9" fill="#f97316"/></g><g class="anim-imp" transform="translate(216,126)"><rect x="0" y="14" width="22" height="24" rx="10" fill="#ef4444"/><circle cx="13" cy="8" r="13" fill="#ef4444"/><circle cx="11" cy="7" r="3.5" fill="#facc15"/><circle cx="19" cy="7" r="3.5" fill="#facc15"/></g></svg>`
+            },
+            {
+                key: 'tetrix',
+                title: 'Tetrix',
+                categories: ['2d'],
+                badge: '2D PUZZLE',
+                hudToast: '+100 LINE CLEAR!',
+                sfxFreq: 580,
+                playUrl: 'https://sreenandh.itch.io/tetrix',
+                role: 'Unity C# Developer (End-to-End)',
+                challenge: 'Implemented clean 2D matrix wall-kick boundary validation so pieces rotate smoothly near edges without grid clipping.',
+                desc: 'Classic 2D falling-block puzzle game developed in Unity and C#, featuring grid-based tetromino rotation, collision checks, and line-clearing algorithms.',
+                skills: ['Unity', 'C#', '2D Game Development', 'UI Development', 'Scene Management'],
+                mechanics: [
+                    '2D grid matrix tracking locked blocks and randomized tetromino spawns.',
+                    '90-degree pivot rotation with boundary and stack collision validation.',
+                    'Full-row clear detection with cascading block drop and live score/level UI.'
+                ],
+                svg: `<svg class="w-full h-full" viewBox="0 0 600 260"><rect width="600" height="260" fill="#0b1224"/><rect x="215" y="22" width="170" height="216" rx="10" fill="rgba(7,11,23,0.9)" stroke="#38bdf8" stroke-width="2"/><g class="anim-tetrix" fill="rgba(168,85,247,0.75)" stroke="#d8b4fe" stroke-width="2"><rect x="275" y="52" width="24" height="24" rx="4"/><rect x="251" y="76" width="24" height="24" rx="4"/><rect x="275" y="76" width="24" height="24" rx="4"/><rect x="299" y="76" width="24" height="24" rx="4"/></g><rect class="anim-lineclear" x="222" y="198" width="156" height="30" rx="6" fill="#22d3ee"/><rect x="227" y="202" width="24" height="24" rx="4" fill="#22d3ee"/><rect x="251" y="202" width="24" height="24" rx="4" fill="#22d3ee"/><rect x="323" y="202" width="24" height="24" rx="4" fill="#fbbf24"/><rect x="347" y="202" width="24" height="24" rx="4" fill="#fbbf24"/></svg>`
+            },
+            {
+                key: 'fruitDrop',
+                title: 'Fruit Drop',
+                categories: ['2d'],
+                badge: '2D PHYSICS MERGE',
+                hudToast: '+50 FRUIT MERGE!',
+                sfxFreq: 660,
+                playUrl: 'https://sreenandh.itch.io/fruit-drop',
+                role: 'Unity 2D & Physics Programmer',
+                challenge: 'Prevented duplicate merge triggers on simultaneous OnCollisionEnter2D events using a single-owner merge lock flag.',
+                desc: 'Casual 2D fruit-merging game in Unity and C# where identical fruits merge into bigger fruits with Rigidbody2D physics, next-fruit preview, and overflow detection.',
+                skills: ['Unity', 'C#', '2D Game Development', 'Physics / Rigidbody', 'Collider & Trigger Systems', 'UI Development', 'Scene Management'],
+                mechanics: [
+                    'Rigidbody2D & CircleCollider2D physics so fruits roll, stack, and merge on identical collision.',
+                    'Score, high-score tracking, next-fruit preview, and merge burst VFX & SFX.',
+                    'Container overflow trigger detection plus Pause, Restart, and Settings UI.'
+                ],
+                svg: `<svg class="w-full h-full" viewBox="0 0 600 260"><rect width="600" height="260" fill="#0b1224"/><path d="M 195 54 L 195 216 Q 195 230, 209 230 L 391 230 Q 405 230, 405 216 L 405 54" fill="none" stroke="#22d3ee" stroke-width="2.5"/><g class="anim-fruit"><circle cx="262" cy="52" r="14" fill="#fbbf24" stroke="#fde047" stroke-width="2"/></g><circle class="anim-mergereing" cx="262" cy="185" r="24" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="242" cy="202" r="19" fill="#f43f5e"/><circle cx="280" cy="202" r="19" fill="#f43f5e"/><circle cx="346" cy="190" r="30" fill="#34d399"/></svg>`
+            },
+            {
+                key: 'zombieHunter3d',
+                title: 'Zombie Hunter 3D',
+                categories: ['3d'],
+                badge: '3D ACTION',
+                hudToast: '🎯 HEADSHOT LOCKED!',
+                sfxFreq: 280,
+                playUrl: 'https://sreenandh.itch.io/zombie-hunter',
+                role: 'Unity 3D Gameplay & Animator Programmer',
+                challenge: 'Synchronized weapon firing hitboxes with Animator transition events and optimized multi-enemy wave updates at 60 FPS.',
+                desc: 'Intense 3D zombie survival action game built in Unity and C#, featuring wave-based enemy encounters, responsive combat controls, and Animator state machines.',
+                skills: ['Unity', 'C#', '3D Game Development', 'Player Movement Systems', 'Animation & Animator Controller', 'Physics / Rigidbody', 'Collider & Trigger Systems', 'UI Development'],
+                mechanics: [
+                    '3D player locomotion, aiming, and responsive weapon firing in C#.',
+                    'Animator Controller state machines blending idle, sprint, and attack animations.',
+                    'Raycast/projectile hit detection and real-time survival health/wave HUD.'
+                ],
+                svg: `<svg class="w-full h-full" viewBox="0 0 600 260"><rect width="600" height="260" fill="#130e24"/><line x1="60" y1="215" x2="540" y2="215" stroke="#818cf8" stroke-width="2"/><g class="anim-reticle"><circle cx="300" cy="122" r="46" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="10 6"/><circle cx="300" cy="122" r="22" fill="rgba(244,63,94,0.25)" stroke="#22d3ee" stroke-width="2"/><line x1="244" y1="122" x2="356" y2="122" stroke="#fb7185" stroke-width="1.5"/><line x1="300" y1="66" x2="300" y2="178" stroke="#fb7185" stroke-width="1.5"/><circle cx="300" cy="122" r="4" fill="#fb7185"/></g></svg>`
+            },
+            {
+                key: 'hillClimb2d',
+                title: 'Hill Climb 2D',
+                categories: ['2d'],
+                badge: '2D VEHICLE PHYSICS',
+                hudToast: '⚡ MAX TORQUE BOOST!',
+                sfxFreq: 420,
+                playUrl: 'https://sreenandh.itch.io/hill-climb-racing',
+                role: 'Unity 2D Physics & Vehicle Systems Dev',
+                challenge: 'Tuned WheelJoint2D suspension damping and center-of-mass offsets to eliminate wheel jitter on steep terrain slopes.',
+                desc: 'Physics-driven 2D off-road vehicle climbing game utilizing Rigidbody2D and wheel suspension physics, fuel triggers, and mid-air balance controls.',
+                skills: ['Unity', 'C#', '2D Game Development', 'Physics / Rigidbody', 'Collider & Trigger Systems', 'Scene Management'],
+                mechanics: [
+                    'WheelJoint2D suspension, motor torque, and center-of-mass stability.',
+                    'Mid-air pitch/tilt rotation controls for clean landings on steep slopes.',
+                    'Fuel pickup trigger colliders and live distance/fuel HUD.'
+                ],
+                svg: `<svg class="w-full h-full" viewBox="0 0 600 260"><rect width="600" height="260" fill="#091a1c"/><path d="M 0 215 Q 140 130, 290 175 T 600 115 L 600 260 L 0 260 Z" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="2.5"/><g class="anim-rover" transform="translate(235,125) rotate(-12)"><rect x="0" y="0" width="84" height="26" rx="8" fill="#22d3ee"/><circle cx="16" cy="30" r="14" fill="#050811" stroke="#34d399" stroke-width="3"/><circle cx="68" cy="30" r="14" fill="#050811" stroke="#34d399" stroke-width="3"/></g></svg>`
+            },
+            {
+                key: 'spaceShooter2d',
+                title: 'Space Shooter 2D',
+                categories: ['2d'],
+                badge: '2D ARCADE SHOOTER',
+                hudToast: '🔥 LASER BARRAGE!',
+                sfxFreq: 740,
+                playUrl: 'https://sreenandh.itch.io/space-shooter',
+                role: 'Unity 2D Arcade & Wave Systems Dev',
+                challenge: 'Eliminated frame spikes during intense laser barrages by recycling projectiles and off-screen enemies cleanly.',
+                desc: 'Fast-paced 2D arcade space combat game featuring responsive multi-directional ship movement, projectile firing, enemy wave spawners, and score/health UI.',
+                skills: ['Unity', 'C#', '2D Game Development', 'Player Movement Systems', 'Collider & Trigger Systems', 'UI Development', 'Scene Management'],
+                mechanics: [
+                    'Smooth clamped 2D starfighter movement with rapid laser firing.',
+                    'Dynamic wave spawners with escalating enemy patterns.',
+                    '2D trigger collision detection for projectiles, explosions, and shield HUD.'
+                ],
+                svg: `<svg class="w-full h-full" viewBox="0 0 600 260"><rect width="600" height="260" fill="#070b17"/><g class="anim-ship"><polygon points="155,130 105,104 118,130 105,156" fill="#22d3ee"/></g><g class="anim-laser"><rect x="180" y="127" width="38" height="6" rx="3" fill="#22d3ee"/><rect x="245" y="127" width="38" height="6" rx="3" fill="#818cf8"/></g><polygon points="435,130 478,112 468,130 478,148" fill="#fb7185"/></svg>`
+            },
+            {
+                key: 'fruitSlicer2d',
+                title: 'Fruit Slicer 2D',
+                categories: ['2d'],
+                badge: '2D REFLEX ARCADE',
+                hudToast: '⚔️ 2X KATANA SLICE!',
+                sfxFreq: 820,
+                playUrl: 'https://sreenandh.itch.io/fruit-slicer',
+                role: 'Unity 2D Input & Physics Developer',
+                challenge: 'Calculated pointer velocity thresholds so slow cursor resting never triggers accidental cuts while fast swipes feel instant.',
+                desc: 'Reflex-based 2D arcade slicing game with dynamic swipe blade detection, Rigidbody2D parabolic launch arcs, combo scoring, and hazard bombs.',
+                skills: ['Unity', 'C#', '2D Game Development', 'Physics / Rigidbody', 'Collider & Trigger Systems', 'UI Development', 'Scene Management'],
+                mechanics: [
+                    'Pointer/touch velocity tracking activating a dynamic 2D blade trigger.',
+                    'Rigidbody2D upward launch impulses with rotational torque.',
+                    'Split-fruit instantiation and bomb hazard game-over triggers.'
+                ],
+                svg: `<svg class="w-full h-full" viewBox="0 0 600 260"><rect width="600" height="260" fill="#16111c"/><path class="anim-split-top" d="M 265 112 A 34 34 0 0 1 322 86 Z" fill="#fb7185"/><path class="anim-split-bot" d="M 278 132 A 34 34 0 0 0 335 106 Z" fill="#34d399"/><path class="anim-slash" d="M 175 182 Q 300 105, 430 62" fill="none" stroke="#22d3ee" stroke-width="5.5" stroke-linecap="round"/></svg>`
+            },
+            {
+                key: 'dinoRunner2d',
+                title: 'Dino Runner 2D',
+                categories: ['2d'],
+                badge: '2D ENDLESS RUNNER',
+                hudToast: '🏃 HI-SCORE SPRINT!',
+                sfxFreq: 520,
+                playUrl: 'https://sreenandh.itch.io/dino-runner',
+                role: 'Unity 2D Gameplay & Animation Dev',
+                challenge: 'Scaled obstacle spawn intervals dynamically with scroll velocity so impossible overlapping jumps never occur at high speeds.',
+                desc: 'Classic endless 2D side-scrolling runner featuring responsive jump and crouch player controls, Animator state transitions, and progressive speed scaling.',
+                skills: ['Unity', 'C#', '2D Game Development', 'Player Movement Systems', 'Animation & Animator Controller', 'Collider & Trigger Systems', 'UI Development'],
+                mechanics: [
+                    'Crisp jump physics and crouch hitbox resizing in C#.',
+                    'Animator Controller state transitions between run, jump, and crouch.',
+                    'Continuous obstacle spawning with progressive speed escalation.'
+                ],
+                svg: `<svg class="w-full h-full" viewBox="0 0 600 260"><rect width="600" height="260" fill="#081622"/><line x1="40" y1="192" x2="560" y2="192" stroke="#22d3ee" stroke-width="2.5"/><g class="anim-dino"><rect x="235" y="132" width="34" height="38" rx="7" fill="#22d3ee"/></g><g class="anim-cactus"><rect x="360" y="150" width="14" height="42" rx="4" fill="#fbbf24"/></g></svg>`
+            },
+            {
+                key: 'cartonDevil',
+                title: 'Carton Devil',
+                categories: ['2d'],
+                badge: '2D TRAP-PLATFORMER',
+                hudToast: '🚩 LEVEL GOAL REACHED!',
+                sfxFreq: 480,
+                playUrl: 'https://sreenandh.itch.io/carton-devil',
+                role: 'Unity 2D Platformer & Level Designer',
+                challenge: 'Parented player transform cleanly onto moving platforms in 2D physics without sticky wall friction.',
+                desc: '2D trap-platformer built in Unity and C# where players navigate tricky levels filled with hidden traps, spikes, moving platforms, and unexpected surprises.',
+                skills: ['Unity', 'C#', '2D Game Development', 'Player Movement Systems', 'Collider & Trigger Systems', 'Animation & Animator Controller', 'Scene Management'],
+                mechanics: [
+                    'Precision 2D platforming movement and ground-check colliders.',
+                    'Trigger-activated hidden spikes, moving platforms, and deceptive hazards.',
+                    'End-of-level goal portals and instant respawn Scene Management.'
+                ],
+                svg: `<svg class="w-full h-full" viewBox="0 0 600 260"><rect width="600" height="260" fill="#151022"/><rect x="45" y="182" width="180" height="28" rx="6" fill="#d97706"/><g class="anim-spike"><polygon points="150,182 160,156 170,182" fill="#ef4444"/></g><g class="anim-dino"><rect x="85" y="122" width="44" height="44" rx="8" fill="#fbbf24"/></g><rect x="360" y="152" width="180" height="58" rx="6" fill="#d97706"/></svg>`
+            }
+        ];
+
+        function spawnCardSparks(card, x, y) {
+            const colors = ['#22d3ee', '#818cf8', '#fbbf24', '#34d399'];
+            for (let i = 0; i < 8; i++) {
+                const spark = document.createElement('span');
+                spark.className = 'hover-spark';
+                const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4);
+                const dist = 26 + Math.random() * 28;
+                spark.style.left = `${x}px`;
+                spark.style.top = `${y}px`;
+                spark.style.backgroundColor = colors[i % colors.length];
+                spark.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+                spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+                spark.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+                card.appendChild(spark);
+                setTimeout(() => spark.remove(), 560);
+            }
+        }
+
+        function renderGames() {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = gamesCatalog.map(g => `
+                <article data-key="${g.key}" data-freq="${g.sfxFreq}" data-cat="${g.categories.join(' ')}" onclick="openGameModal('${g.key}')" class="game-card-item glass-panel game-juice-card rounded-3xl overflow-hidden cursor-pointer flex flex-col group">
+                    <!-- Arcade Corner Lock-on Brackets -->
+                    <span class="arcade-bracket bracket-tl"></span>
+                    <span class="arcade-bracket bracket-tr"></span>
+                    <span class="arcade-bracket bracket-bl"></span>
+                    <span class="arcade-bracket bracket-br"></span>
+
+                    <div class="relative h-48 border-b border-slate-800 overflow-hidden">
+                        ${g.svg}
+                        <div class="scanline-overlay absolute inset-0 pointer-events-none"></div>
+                        <div class="holo-sweep-beam"></div>
+
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-[#050811]/85 backdrop-blur-md border border-cyan-400/40 font-mono text-[10px] font-bold text-cyan-300">
+                            ${g.badge}
+                        </span>
+
+                        <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute top-3.5 right-3.5 px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/50 font-mono text-[9px] font-bold text-emerald-300 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            LIVE JUICE
+                        </span>
+
+                        <span class="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-200 absolute bottom-3 left-3.5 px-2.5 py-1 rounded-md bg-cyan-400 text-slate-950 font-mono text-[10px] font-bold shadow-lg shadow-cyan-400/40">
+                            ${g.hudToast}
+                        </span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">${g.title}</h3>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">${g.desc}</p>
+                            <div class="flex flex-wrap gap-1.5 mt-4">
+                                ${g.skills.slice(0, 4).map(s => `<span class="px-2 py-0.5 rounded-md bg-[#060a14] border border-slate-800 group-hover:border-cyan-500/35 font-mono text-[11px] text-cyan-300 transition-colors">${s}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-800 flex gap-2.5">
+                            <a href="${g.playUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="tab-glow flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold flex items-center justify-center gap-1.5">
+                                <span>▶ Play Live</span>
+                            </a>
+                            <button type="button" onclick="event.stopPropagation(); openGameModal('${g.key}')" class="tab-glow py-2.5 px-3.5 rounded-xl bg-[#0a1020] border border-slate-700/80 font-mono text-xs font-semibold text-cyan-300">
+                                Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            bindTiltCards();
+        }
+
+        function bindTiltCards() {
+            document.querySelectorAll('.game-juice-card').forEach(card => {
+                card.addEventListener('mouseenter', e => {
+                    const baseFreq = Number(card.getAttribute('data-freq')) || 540;
+                    playTone(baseFreq, 0.06, 'triangle', 0.025);
+                    setTimeout(() => playTone(baseFreq * 1.25, 0.07, 'sine', 0.02), 55);
+
+                    const rect = card.getBoundingClientRect();
+                    spawnCardSparks(card, e.clientX - rect.left, e.clientY - rect.top);
+                });
+
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const px = e.clientX - rect.left;
+                    const py = e.clientY - rect.top;
+                    card.style.setProperty('--gx', `${px}px`);
+                    card.style.setProperty('--gy', `${py}px`);
+
+                    const x = px / rect.width - 0.5;
+                    const y = py / rect.height - 0.5;
+                    card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px) scale(1.015)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        function applyCombinedGameFilters() {
+            document.querySelectorAll('.game-card-item').forEach(card => {
+                const key = card.getAttribute('data-key');
+                const game = gamesCatalog.find(g => g.key === key);
+                if (!game) return;
+
+                const matchesCat = activeCategoryFilter === 'all' || game.categories.includes(activeCategoryFilter);
+                const matchesSkill = !activeSkillFilter || game.skills.includes(activeSkillFilter);
+                const q = activeSearchQuery.toLowerCase();
+                const matchesQuery = !q || game.title.toLowerCase().includes(q) || game.desc.toLowerCase().includes(q) || game.skills.some(s => s.toLowerCase().includes(q));
+
+                card.classList.toggle('hidden', !(matchesCat && matchesSkill && matchesQuery));
+            });
+        }
+
+        function filterProjects(cat, btn) {
+            activeCategoryFilter = cat;
+            document.querySelectorAll('.proj-filter-btn').forEach(b => {
+                b.className = 'tab-glow proj-filter-btn px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white font-mono text-xs font-medium';
+            });
+            if (btn) {
+                btn.className = 'tab-glow proj-filter-btn px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold';
+            }
+            applyCombinedGameFilters();
+            playTone(580, 0.06, 'sine', 0.03);
+        }
+
+        function handleProjectSearch(val) {
+            activeSearchQuery = val.trim();
+            applyCombinedGameFilters();
+        }
+
+        function selectSkillCrossFilter(skillName) {
+            activeSkillFilter = skillName;
+            document.getElementById('activeSkillLabel').textContent = skillName;
+            document.getElementById('activeSkillBanner').classList.remove('hidden');
+            applyCombinedGameFilters();
+            document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+            playTone(720, 0.08, 'triangle', 0.035);
+        }
+
+        function clearSkillCrossFilter() {
+            activeSkillFilter = null;
+            document.getElementById('activeSkillBanner').classList.add('hidden');
+            applyCombinedGameFilters();
+        }
+
+        /* -------------------------------------------------------------------
+           5. UNITY PHYSICS & C# INSPECTOR LAB — ENDLESS RUNNER GAME
+           ------------------------------------------------------------------- */
+        let labParams = { speed: 7.5, jump: 14.0, gravity: 2.8 };
+        let runnerState = {
+            x: 84,
+            y: 200,
+            vy: 0,
+            jumpsLeft: 2,
+            distance: 0,
+            bestDistance: 0,
+            diamonds: 0,
+            gameOver: false,
+            spawnTimer: 60,
+            gemTimer: 40,
+            gridOffset: 0,
+            obstacles: [],
+            gems: [],
+            particles: []
+        };
+
+        function updateLabParams() {
+            labParams.speed = parseFloat(document.getElementById('sliderSpeed').value);
+            labParams.jump = parseFloat(document.getElementById('sliderJump').value);
+            labParams.gravity = parseFloat(document.getElementById('sliderGravity').value);
+
+            document.getElementById('valSpeed').textContent = labParams.speed.toFixed(1);
+            document.getElementById('valJump').textContent = labParams.jump.toFixed(1);
+            document.getElementById('valGravity').textContent = labParams.gravity.toFixed(1);
+
+            document.getElementById('csharpLiveSnippet').textContent =
+`using UnityEngine;
+
+public class EndlessRunnerController : MonoBehaviour {
+    [Header("Live Inspector Physics")]
+    [SerializeField] private float runSpeed = ${labParams.speed.toFixed(1)}f;
+    [SerializeField] private float jumpForce = ${labParams.jump.toFixed(1)}f;
+    [SerializeField] private float gravityScale = ${labParams.gravity.toFixed(1)}f;
+
+    private Rigidbody2D rb;
+    private int jumpsRemaining = 2;
+
+    void Update() {
+        rb.gravityScale = gravityScale;
+        if (Input.GetButtonDown("Jump") && jumpsRemaining > 0) {
+            rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+            jumpsRemaining--;
+        }
+    }
+
+    void OnTriggerEnter2D(Collider2D other) {
+        if (other.CompareTag("Diamond")) CollectDiamond(other.gameObject);
+        if (other.CompareTag("Obstacle")) GameOver();
+    }
+}`;
+        }
+
+        function applyLabPreset(speed, jump, gravity) {
+            document.getElementById('sliderSpeed').value = speed;
+            document.getElementById('sliderJump').value = jump;
+            document.getElementById('sliderGravity').value = gravity;
+            updateLabParams();
+            if (runnerState.gameOver) restartRunnerGame();
+            else triggerLabJump();
+        }
+
+        function spawnRunnerParticles(x, y, color, count = 10) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const spd = 1.5 + Math.random() * 3.5;
+                runnerState.particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * spd,
+                    vy: Math.sin(angle) * spd - 1.2,
+                    life: 24 + Math.random() * 12,
+                    color
+                });
+            }
+        }
+
+        function triggerLabJump() {
+            if (runnerState.gameOver) {
+                restartRunnerGame();
+                return;
+            }
+            if (runnerState.jumpsLeft > 0) {
+                runnerState.vy = -labParams.jump * 0.78;
+                runnerState.jumpsLeft--;
+                spawnRunnerParticles(runnerState.x, runnerState.y + 24, '#22d3ee', 8);
+                playTone(runnerState.jumpsLeft === 1 ? 460 : 640, 0.09, 'triangle', 0.04);
+            }
+        }
+
+        function restartRunnerGame() {
+            runnerState.y = 180;
+            runnerState.vy = 0;
+            runnerState.jumpsLeft = 2;
+            runnerState.distance = 0;
+            runnerState.diamonds = 0;
+            runnerState.gameOver = false;
+            runnerState.obstacles = [];
+            runnerState.gems = [];
+            runnerState.particles = [];
+            runnerState.spawnTimer = 50;
+            runnerState.gemTimer = 30;
+            document.getElementById('runnerGameOverOverlay').classList.add('hidden');
+            document.getElementById('runnerDiamonds').textContent = '0';
+            document.getElementById('runnerScore').textContent = '0m';
+            playTone(580, 0.08, 'sine', 0.035);
+        }
+
+        function switchLabTab(tab) {
+            const arena = document.getElementById('labArenaView');
+            const code = document.getElementById('labCodeView');
+            const btnA = document.getElementById('labTabArena');
+            const btnC = document.getElementById('labTabCode');
+            if (tab === 'arena') {
+                arena.classList.remove('hidden');
+                code.classList.add('hidden');
+                btnA.className = 'tab-glow px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold';
+                btnC.className = 'tab-glow px-4 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white font-mono text-xs font-semibold';
+            } else {
+                arena.classList.add('hidden');
+                code.classList.remove('hidden');
+                btnC.className = 'tab-glow px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono text-xs font-bold';
+                btnA.className = 'tab-glow px-4 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white font-mono text-xs font-semibold';
+            }
+            playTone(620, 0.06, 'sine', 0.03);
+        }
+
+        function initPhysicsLab() {
+            updateLabParams();
+            const canvas = document.getElementById('physicsLabCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            canvas.addEventListener('pointerdown', () => triggerLabJump());
+            window.addEventListener('keydown', e => {
+                if ((e.code === 'Space' || e.code === 'ArrowUp') && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    const rect = canvas.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        e.preventDefault();
+                        triggerLabJump();
+                    }
+                }
+            });
+
+            function loop() {
+                const w = canvas.width = canvas.parentElement.offsetWidth;
+                const h = canvas.height = canvas.parentElement.offsetHeight || 320;
+                const floorY = h - 48;
+                const scrollVx = labParams.speed * 0.72;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Parallax Scrolling Unity Grid Lines on Floor
+                if (!runnerState.gameOver) {
+                    runnerState.gridOffset = (runnerState.gridOffset + scrollVx) % 36;
+                }
+                ctx.strokeStyle = 'rgba(34, 211, 238, 0.14)';
+                ctx.lineWidth = 1;
+                for (let gx = -runnerState.gridOffset; gx < w; gx += 36) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, floorY);
+                    ctx.lineTo(gx - 14, h);
+                    ctx.stroke();
+                }
+
+                // Glowing Floor Track
+                ctx.strokeStyle = '#22d3ee';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(0, floorY);
+                ctx.lineTo(w, floorY);
+                ctx.stroke();
+
+                if (!runnerState.gameOver) {
+                    // Distance & HUD update
+                    runnerState.distance += scrollVx * 0.06;
+                    const distInt = Math.floor(runnerState.distance);
+                    document.getElementById('runnerScore').textContent = `${distInt}m`;
+                    if (distInt > runnerState.bestDistance) {
+                        runnerState.bestDistance = distInt;
+                        document.getElementById('runnerBest').textContent = `${distInt}m`;
+                    }
+
+                    // Player Physics
+                    runnerState.vy += labParams.gravity * 0.18;
+                    runnerState.y += runnerState.vy;
+                    if (runnerState.y >= floorY - 28) {
+                        runnerState.y = floorY - 28;
+                        runnerState.vy = 0;
+                        runnerState.jumpsLeft = 2;
+                    }
+
+                    // Spawn Obstacles (Spikes & Hazard Blocks)
+                    runnerState.spawnTimer--;
+                    if (runnerState.spawnTimer <= 0) {
+                        const isTallBlock = Math.random() > 0.55;
+                        runnerState.obstacles.push({
+                            x: w + 30,
+                            w: isTallBlock ? 24 : 28,
+                            h: isTallBlock ? 38 : 26,
+                            type: isTallBlock ? 'block' : 'spike'
+                        });
+                        runnerState.spawnTimer = Math.max(46, Math.floor(115 - labParams.speed * 4.2 + Math.random() * 45));
+                    }
+
+                    // Spawn Collectible Diamonds
+                    runnerState.gemTimer--;
+                    if (runnerState.gemTimer <= 0) {
+                        const arcHeight = Math.random() > 0.45 ? 78 : 34;
+                        runnerState.gems.push({
+                            x: w + 25,
+                            y: floorY - arcHeight,
+                            r: 10,
+                            bob: Math.random() * Math.PI * 2
+                        });
+                        runnerState.gemTimer = 55 + Math.floor(Math.random() * 50);
+                    }
+                }
+
+                // Update & Draw Obstacles
+                const pBox = { x: runnerState.x - 11, y: runnerState.y + 2, w: 22, h: 24 };
+                for (let i = runnerState.obstacles.length - 1; i >= 0; i--) {
+                    const ob = runnerState.obstacles[i];
+                    if (!runnerState.gameOver) ob.x -= scrollVx;
+
+                    if (ob.type === 'spike') {
+                        ctx.fillStyle = '#f43f5e';
+                        ctx.strokeStyle = '#fda4af';
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.moveTo(ob.x, floorY);
+                        ctx.lineTo(ob.x + ob.w * 0.5, floorY - ob.h);
+                        ctx.lineTo(ob.x + ob.w, floorY);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    } else {
+                        ctx.fillStyle = 'rgba(244, 63, 94, 0.28)';
+                        ctx.strokeStyle = '#fb7185';
+                        ctx.lineWidth = 2;
+                        ctx.fillRect(ob.x, floorY - ob.h, ob.w, ob.h);
+                        ctx.strokeRect(ob.x, floorY - ob.h, ob.w, ob.h);
+                    }
+
+                    // AABB Collision Check
+                    const obY = floorY - ob.h + 4;
+                    if (!runnerState.gameOver &&
+                        pBox.x < ob.x + ob.w - 4 &&
+                        pBox.x + pBox.w > ob.x + 4 &&
+                        pBox.y < floorY &&
+                        pBox.y + pBox.h > obY) {
+                        runnerState.gameOver = true;
+                        spawnRunnerParticles(runnerState.x, runnerState.y + 14, '#f43f5e', 18);
+                        playTone(180, 0.22, 'sawtooth', 0.05);
+                        document.getElementById('finalRunnerDist').textContent = `${Math.floor(runnerState.distance)}m`;
+                        document.getElementById('finalRunnerGems').textContent = runnerState.diamonds;
+                        document.getElementById('runnerGameOverOverlay').classList.remove('hidden');
+                    }
+
+                    if (ob.x + ob.w < -20) runnerState.obstacles.splice(i, 1);
+                }
+
+                // Update & Draw Diamonds
+                for (let i = runnerState.gems.length - 1; i >= 0; i--) {
+                    const gm = runnerState.gems[i];
+                    if (!runnerState.gameOver) {
+                        gm.x -= scrollVx;
+                        gm.bob += 0.1;
+                    }
+                    const drawY = gm.y + Math.sin(gm.bob) * 4;
+
+                    ctx.save();
+                    ctx.translate(gm.x, drawY);
+                    ctx.fillStyle = '#22d3ee';
+                    ctx.strokeStyle = '#ecfeff';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -gm.r);
+                    ctx.lineTo(gm.r * 0.85, 0);
+                    ctx.lineTo(0, gm.r);
+                    ctx.lineTo(-gm.r * 0.85, 0);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // Collect Check
+                    const dx = (runnerState.x) - gm.x;
+                    const dy = (runnerState.y + 14) - drawY;
+                    if (!runnerState.gameOver && Math.hypot(dx, dy) < 25) {
+                        runnerState.diamonds++;
+                        document.getElementById('runnerDiamonds').textContent = runnerState.diamonds;
+                        spawnRunnerParticles(gm.x, drawY, '#22d3ee', 12);
+                        playTone(880, 0.08, 'sine', 0.04);
+                        setTimeout(() => playTone(1175, 0.09, 'triangle', 0.035), 45);
+                        runnerState.gems.splice(i, 1);
+                        continue;
+                    }
+
+                    if (gm.x < -20) runnerState.gems.splice(i, 1);
+                }
+
+                // Draw Unity Runner Character (BoxCollider2D Gizmo + Core)
+                ctx.save();
+                ctx.translate(runnerState.x, runnerState.y + 14);
+                const tilt = runnerState.vy * 0.025;
+                ctx.rotate(tilt);
+                ctx.fillStyle = 'rgba(34, 211, 238, 0.28)';
+                ctx.strokeStyle = '#34d399';
+                ctx.lineWidth = 2;
+                ctx.fillRect(-14, -14, 28, 28);
+                ctx.strokeRect(-14, -14, 28, 28);
+                // Glowing visor eyes
+                ctx.fillStyle = '#fbbf24';
+                ctx.fillRect(4, -6, 6, 4);
+                ctx.restore();
+
+                // Update & Draw Particles
+                for (let i = runnerState.particles.length - 1; i >= 0; i--) {
+                    const pt = runnerState.particles[i];
+                    pt.x += pt.vx;
+                    pt.y += pt.vy;
+                    pt.vy += 0.12;
+                    pt.life--;
+                    ctx.fillStyle = pt.color;
+                    ctx.globalAlpha = Math.max(0, pt.life / 30);
+                    ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
+                    ctx.globalAlpha = 1;
+                    if (pt.life <= 0) runnerState.particles.splice(i, 1);
+                }
+
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        /* -------------------------------------------------------------------
+           6. THREE.JS INTERACTIVE 3D SPATIAL HERO STAGE
+           ------------------------------------------------------------------- */
+        let heroMesh, heroGroup, isWireframe = true, pulseScale = 1;
+        const geometries = [];
+        let geoIndex = 0;
+
+        function initHero3D() {
+            const container = document.getElementById('heroThreeContainer');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, container.offsetWidth / container.offsetHeight, 0.1, 100);
+            camera.position.set(0, 0, 7.5);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.offsetWidth, container.offsetHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            geometries.push(
+                new THREE.IcosahedronGeometry(2.1, 1),
+                new THREE.OctahedronGeometry(2.2, 0),
+                new THREE.TorusKnotGeometry(1.45, 0.42, 72, 12)
+            );
+
+            heroGroup = new THREE.Group();
+            heroGroup.position.set(1.8, 0, 0);
+            scene.add(heroGroup);
+
+            const mat = new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.35 });
+            heroMesh = new THREE.Mesh(geometries[0], mat);
+            heroGroup.add(heroMesh);
+
+            const light = new THREE.PointLight(0x818cf8, 2, 20);
+            light.position.set(4, 4, 6);
+            scene.add(light);
+
+            let dragging = false, prevX = 0, prevY = 0;
+            container.addEventListener('mousedown', e => { dragging = true; prevX = e.clientX; prevY = e.clientY; });
+            window.addEventListener('mouseup', () => dragging = false);
+            window.addEventListener('mousemove', e => {
+                if (!dragging) return;
+                heroGroup.rotation.y += (e.clientX - prevX) * 0.008;
+                heroGroup.rotation.x += (e.clientY - prevY) * 0.008;
+                prevX = e.clientX;
+                prevY = e.clientY;
+            });
+
+            window.addEventListener('resize', () => {
+                if (!container.offsetWidth) return;
+                camera.aspect = container.offsetWidth / container.offsetHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.offsetWidth, container.offsetHeight);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                heroGroup.rotation.y += 0.0035;
+                heroGroup.rotation.x += 0.0015;
+                pulseScale += (1 - pulseScale) * 0.08;
+                heroGroup.scale.setScalar(pulseScale);
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        function morphHeroMesh() {
+            if (!heroMesh || !geometries.length) return;
+            geoIndex = (geoIndex + 1) % geometries.length;
+            heroMesh.geometry = geometries[geoIndex];
+            pulseScale = 1.22;
+            playTone(640, 0.09, 'triangle', 0.04);
+        }
+
+        function toggleHeroWireframe() {
+            if (!heroMesh) return;
+            isWireframe = !isWireframe;
+            heroMesh.material = isWireframe
+                ? new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.35 })
+                : new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x0e7490, roughness: 0.3, metalness: 0.7 });
+            playTone(520, 0.07, 'sine', 0.03);
+        }
+
+        function pulseHeroCore() {
+            pulseScale = 1.38;
+            playTone(320, 0.16, 'sawtooth', 0.035);
+        }
+
+        /* -------------------------------------------------------------------
+           7. MODALS, CLIPBOARD & CONTACT FORM
+           ------------------------------------------------------------------- */
+        function openGameModal(key) {
+            const g = gamesCatalog.find(item => item.key === key);
+            if (!g) return;
+            document.getElementById('mCategory').textContent = g.badge;
+            document.getElementById('mTitle').textContent = g.title;
+            document.getElementById('mOverview').textContent = g.desc;
+            document.getElementById('mRole').textContent = g.role || 'Unity C# Gameplay Developer';
+            document.getElementById('mChallenge').textContent = g.challenge || 'Engineered deterministic physics & responsive player controls.';
+            document.getElementById('mMechanics').innerHTML = g.mechanics.map(m => `<li class="flex gap-2"><span class="text-cyan-400">▹</span><span>${m}</span></li>`).join('');
+            document.getElementById('mTags').innerHTML = g.skills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-[#050811] border border-slate-700 font-mono text-xs text-cyan-300">${s}</span>`).join('');
+            document.getElementById('mPlayLink').href = g.playUrl;
+            document.getElementById('gameModal').classList.remove('hidden');
+            playTone(660, 0.08, 'sine', 0.03);
+        }
+
+        function closeGameModal() { document.getElementById('gameModal').classList.add('hidden'); }
+        function openCvModal() { document.getElementById('cvModal').classList.remove('hidden'); playTone(660, 0.08, 'sine', 0.03); }
+        function closeCvModal() { document.getElementById('cvModal').classList.add('hidden'); }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window._tTimer);
+            window._tTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+        }
+
+        function copyText(id, label) {
+            const text = document.getElementById(id).textContent.trim();
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(`${label} copied: ${text}`);
+            playTone(760, 0.06, 'sine', 0.03);
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const msg = document.getElementById('contactMsg').value.trim();
+            const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+            window.location.href = `mailto:nadhu3366@gmail.com?subject=${subject}&body=${body}`;
+            showToast('Opening email client...');
+        }
+
+        /* -------------------------------------------------------------------
+           8. UNIVERSAL LUMINOUS TAB GLOW BINDING & INITIALIZATION
+           ------------------------------------------------------------------- */
+        function bindAllTabGlows() {
+            document.querySelectorAll('.tab-glow').forEach(el => {
+                el.addEventListener('mousemove', e => {
+                    const rect = el.getBoundingClientRect();
+                    el.style.setProperty('--tx', `${e.clientX - rect.left}px`);
+                    el.style.setProperty('--ty', `${e.clientY - rect.top}px`);
+                });
+                el.addEventListener('mouseenter', () => playTone(680, 0.04, 'sine', 0.015));
+            });
+        }
+
+        /* -------------------------------------------------------------------
+           9. SIDE DRAWER MINI-GAME: 8x8 CYBER BLOCK PUZZLE
+           ------------------------------------------------------------------- */
+        const BP_GRID_SIZE = 8;
+        const BP_SHAPES = [
+            { cells: [[0,0]], color: '#22d3ee' },
+            { cells: [[0,0],[1,0]], color: '#38bdf8' },
+            { cells: [[0,0],[0,1]], color: '#38bdf8' },
+            { cells: [[0,0],[1,0],[2,0]], color: '#818cf8' },
+            { cells: [[0,0],[0,1],[0,2]], color: '#818cf8' },
+            { cells: [[0,0],[1,0],[0,1],[1,1]], color: '#fbbf24' },
+            { cells: [[0,0],[1,0],[2,0],[1,1]], color: '#a855f7' },
+            { cells: [[0,0],[0,1],[1,1]], color: '#34d399' },
+            { cells: [[0,0],[1,0],[2,0],[3,0]], color: '#fb7185' }
+        ];
+
+        let bpState = {
+            grid: Array.from({ length: BP_GRID_SIZE }, () => Array(BP_GRID_SIZE).fill(null)),
+            tray: [null, null, null],
+            dragging: null,
+            hoverCell: null,
+            score: 0,
+            best: 0,
+            particles: [],
+            gameOver: false
+        };
+
+        function toggleBlockPuzzleDrawer() {
+            bpState.open = !bpState.open;
+            const drawer = document.getElementById('blockPuzzleDrawer');
+            drawer.classList.toggle('translate-x-full', !bpState.open);
+            playTone(bpState.open ? 640 : 440, 0.08, 'triangle', 0.035);
+        }
+
+        function spawnBpTray() {
+            for (let i = 0; i < 3; i++) {
+                const template = BP_SHAPES[Math.floor(Math.random() * BP_SHAPES.length)];
+                bpState.tray[i] = {
+                    cells: template.cells,
+                    color: template.color,
+                    used: false
+                };
+            }
+            checkBpGameOver();
+        }
+
+        function canPlaceBpPiece(cells, gx, gy) {
+            return cells.every(([dx, dy]) => {
+                const x = gx + dx;
+                const y = gy + dy;
+                return x >= 0 && x < BP_GRID_SIZE && y >= 0 && y < BP_GRID_SIZE && !bpState.grid[y][x];
+            });
+        }
+
+        function checkBpGameOver() {
+            const remaining = bpState.tray.filter(p => p && !p.used);
+            if (remaining.length === 0) return;
+
+            const anyMovePossible = remaining.some(piece => {
+                for (let y = 0; y < BP_GRID_SIZE; y++) {
+                    for (let x = 0; x < BP_GRID_SIZE; x++) {
+                        if (canPlaceBpPiece(piece.cells, x, y)) return true;
+                    }
+                }
+                return false;
+            });
+
+            if (!anyMovePossible) {
+                bpState.gameOver = true;
+                document.getElementById('bpFinalScore').textContent = bpState.score;
+                document.getElementById('bpGameOver').classList.remove('hidden');
+                playTone(200, 0.25, 'sawtooth', 0.045);
+            }
+        }
+
+        function resetBlockPuzzle() {
+            bpState.grid = Array.from({ length: BP_GRID_SIZE }, () => Array(BP_GRID_SIZE).fill(null));
+            bpState.score = 0;
+            bpState.gameOver = false;
+            bpState.dragging = null;
+            bpState.particles = [];
+            document.getElementById('bpScore').textContent = '0';
+            document.getElementById('bpGameOver').classList.add('hidden');
+            spawnBpTray();
+            playTone(580, 0.08, 'sine', 0.035);
+        }
+
+        function clearCompletedBpLines(cellSize, padX, padY) {
+            const fullRows = [];
+            const fullCols = [];
+
+            for (let y = 0; y < BP_GRID_SIZE; y++) {
+                if (bpState.grid[y].every(cell => cell !== null)) fullRows.push(y);
+            }
+            for (let x = 0; x < BP_GRID_SIZE; x++) {
+                let colFull = true;
+                for (let y = 0; y < BP_GRID_SIZE; y++) {
+                    if (!bpState.grid[y][x]) { colFull = false; break; }
+                }
+                if (colFull) fullCols.push(x);
+            }
+
+            const totalLines = fullRows.length + fullCols.length;
+            if (totalLines === 0) return;
+
+            const emitClearParticles = (gx, gy, color) => {
+                const cx = padX + (gx + 0.5) * cellSize;
+                const cy = padY + (gy + 0.5) * cellSize;
+                for (let i = 0; i < 6; i++) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const spd = 1 + Math.random() * 2.5;
+                    bpState.particles.push({
+                        x: cx, y: cy,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd,
+                        life: 22,
+                        color: color || '#22d3ee'
+                    });
+                }
+            };
+
+            fullRows.forEach(y => {
+                for (let x = 0; x < BP_GRID_SIZE; x++) {
+                    emitClearParticles(x, y, bpState.grid[y][x]);
+                    bpState.grid[y][x] = null;
+                }
+            });
+
+            fullCols.forEach(x => {
+                for (let y = 0; y < BP_GRID_SIZE; y++) {
+                    if (bpState.grid[y][x]) emitClearParticles(x, y, bpState.grid[y][x]);
+                    bpState.grid[y][x] = null;
+                }
+            });
+
+            bpState.score += totalLines * 100 * totalLines;
+            if (bpState.score > bpState.best) {
+                bpState.best = bpState.score;
+                document.getElementById('bpBest').textContent = bpState.best;
+            }
+            document.getElementById('bpScore').textContent = bpState.score;
+            playTone(740, 0.1, 'triangle', 0.045);
+            setTimeout(() => playTone(980, 0.12, 'sine', 0.04), 60);
+        }
+
+        function initBlockPuzzle() {
+            const canvas = document.getElementById('blockPuzzleCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            spawnBpTray();
+
+            const getMetrics = () => {
+                const w = canvas.width = 300;
+                const h = canvas.height = 400;
+                const padX = 14;
+                const padY = 14;
+                const cellSize = (w - padX * 2) / BP_GRID_SIZE;
+                const trayY = padY + cellSize * BP_GRID_SIZE + 26;
+                return { w, h, padX, padY, cellSize, trayY };
+            };
+
+            const getPointerPos = e => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                return {
+                    x: (e.clientX - rect.left) * scaleX,
+                    y: (e.clientY - rect.top) * scaleY
+                };
+            };
+
+            canvas.addEventListener('pointerdown', e => {
+                if (bpState.gameOver) return;
+                const { w, trayY } = getMetrics();
+                const pos = getPointerPos(e);
+                const slotW = w / 3;
+
+                if (pos.y >= trayY - 12) {
+                    const slotIdx = Math.floor(pos.x / slotW);
+                    const piece = bpState.tray[slotIdx];
+                    if (piece && !piece.used) {
+                        bpState.dragging = { slotIdx, piece, x: pos.x, y: pos.y - 35 };
+                        playTone(520, 0.05, 'sine', 0.025);
+                    }
+                }
+            });
+
+            window.addEventListener('pointermove', e => {
+                if (!bpState.dragging) return;
+                const { padX, padY, cellSize } = getMetrics();
+                const pos = getPointerPos(e);
+                bpState.dragging.x = pos.x;
+                bpState.dragging.y = pos.y - 42;
+
+                const gx = Math.round((bpState.dragging.x - padX - cellSize * 0.5) / cellSize);
+                const gy = Math.round((bpState.dragging.y - padY - cellSize * 0.5) / cellSize);
+                bpState.hoverCell = canPlaceBpPiece(bpState.dragging.piece.cells, gx, gy) ? { gx, gy } : null;
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (!bpState.dragging) return;
+                const { padX, padY, cellSize } = getMetrics();
+
+                if (bpState.hoverCell) {
+                    const { gx, gy } = bpState.hoverCell;
+                    const { piece } = bpState.dragging;
+                    piece.cells.forEach(([dx, dy]) => {
+                        bpState.grid[gy + dy][gx + dx] = piece.color;
+                    });
+                    piece.used = true;
+                    bpState.score += piece.cells.length * 10;
+                    if (bpState.score > bpState.best) {
+                        bpState.best = bpState.score;
+                        document.getElementById('bpBest').textContent = bpState.best;
+                    }
+                    document.getElementById('bpScore').textContent = bpState.score;
+                    playTone(620, 0.06, 'triangle', 0.03);
+
+                    clearCompletedBpLines(cellSize, padX, padY);
+                    if (bpState.tray.every(p => p.used)) spawnBpTray();
+                    else checkBpGameOver();
+                }
+
+                bpState.dragging = null;
+                bpState.hoverCell = null;
+            });
+
+            function drawRoundedBlock(x, y, size, color, alpha = 1) {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.roundRect(x + 2, y + 2, size - 4, size - 4, 6);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function renderLoop() {
+                const { w, h, padX, padY, cellSize, trayY } = getMetrics();
+                ctx.clearRect(0, 0, w, h);
+
+                // Draw 8x8 Grid Cells
+                for (let y = 0; y < BP_GRID_SIZE; y++) {
+                    for (let x = 0; x < BP_GRID_SIZE; x++) {
+                        const cx = padX + x * cellSize;
+                        const cy = padY + y * cellSize;
+                        ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+                        ctx.beginPath();
+                        ctx.roundRect(cx + 2, cy + 2, cellSize - 4, cellSize - 4, 5);
+                        ctx.fill();
+
+                        if (bpState.grid[y][x]) {
+                            drawRoundedBlock(cx, cy, cellSize, bpState.grid[y][x]);
+                        }
+                    }
+                }
+
+                // Draw Ghost Placement Preview
+                if (bpState.dragging && bpState.hoverCell) {
+                    const { gx, gy } = bpState.hoverCell;
+                    bpState.dragging.piece.cells.forEach(([dx, dy]) => {
+                        drawRoundedBlock(
+                            padX + (gx + dx) * cellSize,
+                            padY + (gy + dy) * cellSize,
+                            cellSize,
+                            bpState.dragging.piece.color,
+                            0.38
+                        );
+                    });
+                }
+
+                // Draw Bottom Piece Tray
+                const slotW = w / 3;
+                const miniSize = cellSize * 0.56;
+                bpState.tray.forEach((piece, idx) => {
+                    if (!piece || piece.used) return;
+                    if (bpState.dragging && bpState.dragging.slotIdx === idx) return;
+
+                    const maxX = Math.max(...piece.cells.map(c => c[0])) + 1;
+                    const maxY = Math.max(...piece.cells.map(c => c[1])) + 1;
+                    const startX = slotW * idx + (slotW - maxX * miniSize) * 0.5;
+                    const startY = trayY + (70 - maxY * miniSize) * 0.5;
+
+                    piece.cells.forEach(([dx, dy]) => {
+                        drawRoundedBlock(startX + dx * miniSize, startY + dy * miniSize, miniSize, piece.color);
+                    });
+                });
+
+                // Draw Active Dragged Piece
+                if (bpState.dragging) {
+                    const { piece, x, y } = bpState.dragging;
+                    piece.cells.forEach(([dx, dy]) => {
+                        drawRoundedBlock(x + dx * cellSize - cellSize * 0.5, y + dy * cellSize - cellSize * 0.5, cellSize, piece.color, 0.95);
+                    });
+                }
+
+                // Draw Line-Clear Particles
+                for (let i = bpState.particles.length - 1; i >= 0; i--) {
+                    const pt = bpState.particles[i];
+                    pt.x += pt.vx;
+                    pt.y += pt.vy;
+                    pt.life--;
+                    ctx.fillStyle = pt.color;
+                    ctx.globalAlpha = Math.max(0, pt.life / 22);
+                    ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
+                    ctx.globalAlpha = 1;
+                    if (pt.life <= 0) bpState.particles.splice(i, 1);
+                }
+
+                requestAnimationFrame(renderLoop);
+            }
+
+            renderLoop();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSkills();
+            renderGames();
+            bindAllTabGlows();
+            initPhysicsLab();
+            initHero3D();
+            initBlockPuzzle();
+        });
+    </script>
+</body>
+</html>
